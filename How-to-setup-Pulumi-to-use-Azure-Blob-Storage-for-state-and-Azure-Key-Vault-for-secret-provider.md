@@ -87,9 +87,11 @@ Go to the `infra` directory. Proceed to login to Pulumi using the Azure Blob sto
 
 `pulumi login azblob://pulumistate`
 
-Now proceed to initiate the project using the Azure Key Vault as the secrete provider. For this we’ll need the Key Identifier uri address. This uri address starts with https but for Pulumi we need to replace this with azurekeyvault.
+Now proceed to initiate the project using the Azure Key Vault as the secret provider. For this we’ll need the Key Identifier uri address. This uri address starts with https but for Pulumi we need to replace this with azurekeyvault.
 
-`pulumi new --secrets-provider="azurekeyvault://<key-identifier-uri-address>"`
+You will need to manually create a new key in Azure KeyVault, this will give you the <your-keyvault-key> referenced in the command below.
+
+`pulumi new --secrets-provider="azurekeyvault://<azure-keyvault-uri>/keys/<your-keyvault-key>"`
 
 ## TODO - explain some error that could happen and the non-interactive issue if using bash directly in Windows, there is no problem from Windows Terminal or Visual Studio Code terminal ([Pulumi Issue 5407](https://github.com/pulumi/pulumi/issues/5407)). Try to add the same example for PowerShell.
 
